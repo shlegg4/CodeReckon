@@ -1,0 +1,82 @@
+{
+  "name": "reckonlens",
+  "displayName": "ReckonLens",
+  "description": "Minimalist architecture metrics for C++ and TypeScript using a native sidecar parser.",
+  "version": "0.1.0",
+  "publisher": "reckonlens",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onLanguage:typescript",
+    "onCommand:reckonlens.analyzeActiveFile",
+    "onCommand:reckonlens.showMetric",
+    "onCommand:reckonlens.showGraph",
+    "onCommand:reckonlens.visualizeWorkspace"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "reckonlens.analyzeActiveFile",
+        "title": "ReckonLens: Analyze Active File"
+      },
+      {
+        "command": "reckonlens.showMetric",
+        "title": "ReckonLens: Show Metric"
+      },
+      {
+        "command": "reckonlens.showGraph",
+        "title": "ReckonLens: View Dependency Flow"
+      },
+      {
+        "command": "reckonlens.visualizeWorkspace",
+        "title": "ReckonLens: Visualize Workspace"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "reckonlens.showGraph",
+          "when": "resourceLangId == cpp || resourceLangId == typescript",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "reckonlens.showGraph"
+        },
+        {
+          "command": "reckonlens.analyzeActiveFile"
+        },
+        {
+          "command": "reckonlens.visualizeWorkspace"
+        }
+      ]
+    }
+  },
+  "files": [
+    "out/**",
+    "bin/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.5"
+  }
+}
